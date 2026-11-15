@@ -23,8 +23,9 @@ POSTED_FILE = "posted_movies.txt"
 DEFAULT_IMAGE = "https://picsum.photos/1200/700"
 TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w1280"
 
-# All Official Links & Platforms (Updated with your new APK link)
+# All Official Links & Platforms (Updated with Film Box & Shelf Sort APK Links)
 APK_DRIVE_LINK = "https://drive.google.com/file/d/1FhXF6l0b0VSeQ6FF7YxaT7MlN64VY9Ko/view?usp=sharing"
+SHELF_SORT_APK_LINK = "https://drive.google.com/file/d/1HQ5u--Y8IReXRowrb0uOHfiER5nXD6yy/view?usp=sharing"
 WHATSAPP_LINK = "https://chat.whatsapp.com/L02vNHjowvW83MLbJVqIwC?s=cl&p=a&mlu=4&ilr=4"
 WHATSAPP_CHANNEL_LINK = "https://whatsapp.com/channel/0029Vb9dDgtBPzjYQWsyKg0u"
 FB_PAGE_LINK = "https://www.facebook.com/profile.php?id=61595278122419"
@@ -302,6 +303,29 @@ def format_movie_content(movie):
     <a href="{WHATSAPP_CHANNEL_LINK}" target="_blank" rel="noopener noreferrer" style="background: rgba(37, 211, 102, 0.2); color: #4ade80; padding: 10px 18px; border-radius: 25px; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid #25d366;">📢 𝗪𝗛𝗔𝗧𝗦𝗔𝗣𝗣 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a>
     <a href="{INSTAGRAM_LINK}" target="_blank" rel="noopener noreferrer" style="background: rgba(225, 48, 108, 0.2); color: #f43f5e; padding: 10px 18px; border-radius: 25px; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid #e1306c;">📸 𝗜𝗡𝗦𝗧𝗔𝗚𝗥𝗔𝗠</a>
     <a href="{PAYPAL_LINK}" target="_blank" rel="noopener noreferrer" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; padding: 10px 18px; border-radius: 25px; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid #f59e0b;">☕ 𝗦𝗨𝗣𝗣𝗢𝗥𝗧 𝗣𝗔𝗬𝗣𝗔𝗟</a>
+  </div>
+
+</div>
+
+<!-- SHELF SORT PUZZLE GAME PROMO BANNER -->
+<div style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); padding: 30px 20px; border-radius: 20px; text-align: center; margin-top: 30px; box-shadow: 0 15px 40px rgba(168, 85, 247, 0.3); border: 2px solid #a855f7;">
+  
+  <span style="background: rgba(168, 85, 247, 0.2); color: #e879f9; padding: 6px 18px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid #a855f7; display: inline-block; margin-bottom: 15px;">
+    🎮 FEATURED PUZZLE GAME
+  </span>
+
+  <h2 style="font-size: 24px; font-weight: 900; margin: 10px 0; background: linear-gradient(90deg, #a855f7, #38bdf8, #25d366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase;">
+    Shelf Sort - Strategy & Puzzle
+  </h2>
+
+  <p style="color: #cbd5e1; font-size: 14px; font-weight: 600; max-width: 600px; margin: 0 auto 20px auto; line-height: 1.5;">
+    Challenge your tactical sorting skills in Shelf Sort, an addictive puzzle game featuring multiple difficulty modes, strategic shelf organization, and immersive brain-teasing fun!
+  </p>
+
+  <div>
+    <a href="{SHELF_SORT_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #a855f7, #7e22ce); color: #ffffff; padding: 14px 32px; font-size: 16px; font-weight: 900; text-decoration: none; border-radius: 40px; display: inline-block; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5); border: 2px solid #ffffff;">
+      🎮 DOWNLOAD SHELF SORT APK
+    </a>
   </div>
 
 </div>
