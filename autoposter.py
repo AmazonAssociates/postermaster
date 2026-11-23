@@ -23,9 +23,10 @@ POSTED_FILE = "posted_movies.txt"
 DEFAULT_IMAGE = "https://picsum.photos/1200/700"
 TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w1280"
 
-# All Official Links & Platforms (Updated with Film Box & Shelf Sort APK Links)
+# All Official Links & Platforms (Updated with Film Box, Shelf Sort & Mega Mart Sort APK Links)
 APK_DRIVE_LINK = "https://drive.google.com/file/d/1FhXF6l0b0VSeQ6FF7YxaT7MlN64VY9Ko/view?usp=sharing"
 SHELF_SORT_APK_LINK = "https://drive.google.com/file/d/1XL7j33jXWYO1NScz1EJuwgJ_7vu2rKkN/view?usp=sharing"
+MEGA_MART_SORT_APK_LINK = "https://drive.google.com/file/d/1622nqjomPAbcGp72MnAb7PQbEa5D54lY/view?usp=drive_link"
 WHATSAPP_LINK = "https://chat.whatsapp.com/L02vNHjowvW83MLbJVqIwC?s=cl&p=a&mlu=4&ilr=4"
 WHATSAPP_CHANNEL_LINK = "https://whatsapp.com/channel/0029Vb9dDgtBPzjYQWsyKg0u"
 FB_PAGE_LINK = "https://www.facebook.com/profile.php?id=61595278122419"
@@ -315,7 +316,7 @@ def format_movie_content(movie):
   </span>
 
   <h2 style="font-size: 24px; font-weight: 900; margin: 10px 0; background: linear-gradient(90deg, #a855f7, #38bdf8, #25d366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase;">
-    Shelf Sort - Strategy & Puzzle
+    Shelf Sort - Strategy &amp; Puzzle
   </h2>
 
   <p style="color: #cbd5e1; font-size: 14px; font-weight: 600; max-width: 600px; margin: 0 auto 20px auto; line-height: 1.5;">
@@ -325,6 +326,29 @@ def format_movie_content(movie):
   <div>
     <a href="{SHELF_SORT_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #a855f7, #7e22ce); color: #ffffff; padding: 14px 32px; font-size: 16px; font-weight: 900; text-decoration: none; border-radius: 40px; display: inline-block; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5); border: 2px solid #ffffff;">
       🎮 DOWNLOAD SHELF SORT APK
+    </a>
+  </div>
+
+</div>
+
+<!-- MEGA MART SORT PUZZLE GAME PROMO BANNER -->
+<div style="background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); padding: 30px 20px; border-radius: 20px; text-align: center; margin-top: 30px; box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3); border: 2px solid #10b981;">
+  
+  <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 6px 18px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid #10b981; display: inline-block; margin-bottom: 15px;">
+    🛒 NEW SUPERMARKET PUZZLE
+  </span>
+
+  <h2 style="font-size: 24px; font-weight: 900; margin: 10px 0; background: linear-gradient(90deg, #10b981, #38bdf8, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase;">
+    Mega Mart Sort - Supermarket Puzzle
+  </h2>
+
+  <p style="color: #cbd5e1; font-size: 14px; font-weight: 600; max-width: 600px; margin: 0 auto 20px auto; line-height: 1.5;">
+    Master fast-paced retail organization in Mega Mart Sort! Match, stack, and clear vibrant supermarket aisles across escalating levels designed to sharpen your focus and strategy.
+  </p>
+
+  <div>
+    <a href="{MEGA_MART_SORT_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #10b981, #059669); color: #ffffff; padding: 14px 32px; font-size: 16px; font-weight: 900; text-decoration: none; border-radius: 40px; display: inline-block; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5); border: 2px solid #ffffff;">
+      🛒 DOWNLOAD MEGA MART SORT APK
     </a>
   </div>
 
