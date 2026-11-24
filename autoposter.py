@@ -23,10 +23,11 @@ POSTED_FILE = "posted_movies.txt"
 DEFAULT_IMAGE = "https://picsum.photos/1200/700"
 TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w1280"
 
-# All Official Links & Platforms (Updated with Film Box, Shelf Sort & Mega Mart Sort APK Links)
+# All Official Links & Platforms (Updated with Film Box, Shelf Sort, Mega Mart Sort & World Scriptures APK Links)
 APK_DRIVE_LINK = "https://drive.google.com/file/d/1FhXF6l0b0VSeQ6FF7YxaT7MlN64VY9Ko/view?usp=sharing"
 SHELF_SORT_APK_LINK = "https://drive.google.com/file/d/1XL7j33jXWYO1NScz1EJuwgJ_7vu2rKkN/view?usp=sharing"
 MEGA_MART_SORT_APK_LINK = "https://drive.google.com/file/d/1622nqjomPAbcGp72MnAb7PQbEa5D54lY/view?usp=drive_link"
+WORLD_SCRIPTURES_APK_LINK = "https://drive.google.com/file/d/1RJEmptJmLyuZ01DTmNbSIg3N18akRr8A/view?usp=sharing"
 WHATSAPP_LINK = "https://chat.whatsapp.com/L02vNHjowvW83MLbJVqIwC?s=cl&p=a&mlu=4&ilr=4"
 WHATSAPP_CHANNEL_LINK = "https://whatsapp.com/channel/0029Vb9dDgtBPzjYQWsyKg0u"
 FB_PAGE_LINK = "https://www.facebook.com/profile.php?id=61595278122419"
@@ -275,28 +276,75 @@ def format_movie_content(movie):
 
 </div>
 
-<!-- HIGH GRAPHICS APP DOWNLOAD & SOCIAL HUB BANNER -->
+<!-- ALL APPS & GAMES SECTION (FILM BOX, SHELF SORT, MEGA MART SORT & WORLD SCRIPTURES) -->
 <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); padding: 35px 20px; border-radius: 20px; text-align: center; margin-top: 40px; box-shadow: 0 15px 40px rgba(56, 189, 248, 0.3); border: 2px solid #38bdf8;">
   
   <span style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 6px 18px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid #38bdf8; display: inline-block; margin-bottom: 15px;">
-    🎬 OFFICIAL FILM BOX PLATFORM
+    📲 OFFICIAL ANDROID APPS &amp; GAMES
   </span>
 
-  <h2 style="font-size: 26px; font-weight: 900; margin: 10px 0; background: linear-gradient(90deg, #38bdf8, #25d366, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase;">
-    Get The Android App &amp; Join Community
+  <h2 style="font-size: 26px; font-weight: 900; margin: 10px 0 25px 0; background: linear-gradient(90deg, #38bdf8, #25d366, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase;">
+    Download Our Official Apps
   </h2>
 
-  <p style="color: #94a3b8; font-size: 14.5px; font-weight: 600; max-width: 600px; margin: 0 auto 25px auto; line-height: 1.5;">
-    Stream thousands of blockbusters in crisp HD quality, connect with fellow movie fans, and get instant release notifications!
-  </p>
+  <div style="display: flex; flex-direction: column; gap: 18px; text-align: left; max-width: 720px; margin: 0 auto;">
 
-  <div style="margin-bottom: 25px;">
-    <a href="{APK_DRIVE_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #25d366, #128c7e); color: #ffffff; padding: 16px 36px; font-size: 17px; font-weight: 900; text-decoration: none; border-radius: 40px; display: inline-block; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5); border: 2px solid #ffffff;">
-      🚀 INSTALL FILM BOX APK
-    </a>
+    <!-- FILM BOX APK -->
+    <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #38bdf8;">
+      <div style="color: #38bdf8; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">🎬 FILM BOX App</div>
+      <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
+        Stream thousands of blockbusters in crisp HD quality, connect with fellow movie fans, and get instant release notifications!
+      </p>
+      <a href="{APK_DRIVE_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #25d366, #128c7e); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        🚀 INSTALL FILM BOX APK
+      </a>
+    </div>
+
+    <!-- SHELF SORT APK -->
+    <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #a855f7;">
+      <div style="color: #e879f9; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">🎮 Shelf Sort - Strategy &amp; Puzzle</div>
+      <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
+        Challenge your tactical sorting skills in Shelf Sort, an addictive puzzle game featuring multiple difficulty modes, strategic shelf organization, and immersive brain-teasing fun!
+      </p>
+      <a href="{SHELF_SORT_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #a855f7, #7e22ce); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        🎮 DOWNLOAD SHELF SORT APK
+      </a>
+    </div>
+
+    <!-- MEGA MART SORT APK -->
+    <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #10b981;">
+      <div style="color: #34d399; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">🛒 Mega Mart Sort - Supermarket Puzzle</div>
+      <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
+        Master fast-paced retail organization in Mega Mart Sort! Match, stack, and clear vibrant supermarket aisles across escalating levels designed to sharpen your focus and strategy.
+      </p>
+      <a href="{MEGA_MART_SORT_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #10b981, #059669); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        🛒 DOWNLOAD MEGA MART SORT APK
+      </a>
+    </div>
+
+    <!-- WORLD SCRIPTURES APK -->
+    <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #fbbf24;">
+      <div style="color: #fbbf24; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">📖 World Scriptures - Multifaith Library</div>
+      <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
+        World Scriptures brings sacred texts from world religions—including Christianity, Judaism, Islam, and more—into one clean digital library for reading, listening, and study. Explore the Holy Bible (Old and New Testaments across Modern English, King James Version, and Bible in Basic English), the Holy Quran (English Pickthall translation and Arabic Uthmani text), and multilingual editions like Portuguese (Bíblia Almeida) and French (Bible de l'Épée). Includes audio narration, illustrated story cards, instant verse search, light/dark modes, and Download All for offline access.
+      </p>
+      <a href="{WORLD_SCRIPTURES_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #f59e0b, #d97706); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        📖 DOWNLOAD WORLD SCRIPTURES APK
+      </a>
+    </div>
+
   </div>
 
-  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px;">
+</div>
+
+<!-- BLOGGER, SOCIAL COMMUNITY & PAYPAL LINKS HUB -->
+<div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); padding: 28px 20px; border-radius: 20px; text-align: center; margin-top: 30px; box-shadow: 0 15px 40px rgba(56, 189, 248, 0.25); border: 2px solid rgba(56, 189, 248, 0.5);">
+  
+  <h3 style="font-size: 20px; font-weight: 900; margin: 0 0 15px 0; color: #ffffff; text-transform: uppercase; letter-spacing: 0.8px;">
+    🌐 Official Links &amp; Community Hub
+  </h3>
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
     <a href="{BLOGGER_LINK}" target="_blank" rel="noopener noreferrer" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 10px 18px; border-radius: 25px; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid #38bdf8;">🌐 𝗕𝗟𝗢𝗚𝗚𝗘𝗥 𝗪𝗘𝗕𝗦𝗜𝗧𝗘</a>
     <a href="{FB_PAGE_LINK}" target="_blank" rel="noopener noreferrer" style="background: rgba(24, 119, 242, 0.2); color: #60a5fa; padding: 10px 18px; border-radius: 25px; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid #1877f2;">📘 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞 𝗣𝗔𝗚𝗘</a>
     <a href="{FB_GROUP_LINK}" target="_blank" rel="noopener noreferrer" style="background: rgba(0, 132, 255, 0.2); color: #38bdf8; padding: 10px 18px; border-radius: 25px; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid #0084ff;">👥 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞 𝗚𝗥𝗢𝗨𝗣</a>
@@ -304,52 +352,6 @@ def format_movie_content(movie):
     <a href="{WHATSAPP_CHANNEL_LINK}" target="_blank" rel="noopener noreferrer" style="background: rgba(37, 211, 102, 0.2); color: #4ade80; padding: 10px 18px; border-radius: 25px; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid #25d366;">📢 𝗪𝗛𝗔𝗧𝗦𝗔𝗣𝗣 𝗖𝗛𝗔𝗡𝗡𝗘𝗟</a>
     <a href="{INSTAGRAM_LINK}" target="_blank" rel="noopener noreferrer" style="background: rgba(225, 48, 108, 0.2); color: #f43f5e; padding: 10px 18px; border-radius: 25px; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid #e1306c;">📸 𝗜𝗡𝗦𝗧𝗔𝗚𝗥𝗔𝗠</a>
     <a href="{PAYPAL_LINK}" target="_blank" rel="noopener noreferrer" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; padding: 10px 18px; border-radius: 25px; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid #f59e0b;">☕ 𝗦𝗨𝗣𝗣𝗢𝗥𝗧 𝗣𝗔𝗬𝗣𝗔𝗟</a>
-  </div>
-
-</div>
-
-<!-- SHELF SORT PUZZLE GAME PROMO BANNER -->
-<div style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); padding: 30px 20px; border-radius: 20px; text-align: center; margin-top: 30px; box-shadow: 0 15px 40px rgba(168, 85, 247, 0.3); border: 2px solid #a855f7;">
-  
-  <span style="background: rgba(168, 85, 247, 0.2); color: #e879f9; padding: 6px 18px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid #a855f7; display: inline-block; margin-bottom: 15px;">
-    🎮 FEATURED PUZZLE GAME
-  </span>
-
-  <h2 style="font-size: 24px; font-weight: 900; margin: 10px 0; background: linear-gradient(90deg, #a855f7, #38bdf8, #25d366); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase;">
-    Shelf Sort - Strategy &amp; Puzzle
-  </h2>
-
-  <p style="color: #cbd5e1; font-size: 14px; font-weight: 600; max-width: 600px; margin: 0 auto 20px auto; line-height: 1.5;">
-    Challenge your tactical sorting skills in Shelf Sort, an addictive puzzle game featuring multiple difficulty modes, strategic shelf organization, and immersive brain-teasing fun!
-  </p>
-
-  <div>
-    <a href="{SHELF_SORT_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #a855f7, #7e22ce); color: #ffffff; padding: 14px 32px; font-size: 16px; font-weight: 900; text-decoration: none; border-radius: 40px; display: inline-block; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5); border: 2px solid #ffffff;">
-      🎮 DOWNLOAD SHELF SORT APK
-    </a>
-  </div>
-
-</div>
-
-<!-- MEGA MART SORT PUZZLE GAME PROMO BANNER -->
-<div style="background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); padding: 30px 20px; border-radius: 20px; text-align: center; margin-top: 30px; box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3); border: 2px solid #10b981;">
-  
-  <span style="background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 6px 18px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid #10b981; display: inline-block; margin-bottom: 15px;">
-    🛒 NEW SUPERMARKET PUZZLE
-  </span>
-
-  <h2 style="font-size: 24px; font-weight: 900; margin: 10px 0; background: linear-gradient(90deg, #10b981, #38bdf8, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase;">
-    Mega Mart Sort - Supermarket Puzzle
-  </h2>
-
-  <p style="color: #cbd5e1; font-size: 14px; font-weight: 600; max-width: 600px; margin: 0 auto 20px auto; line-height: 1.5;">
-    Master fast-paced retail organization in Mega Mart Sort! Match, stack, and clear vibrant supermarket aisles across escalating levels designed to sharpen your focus and strategy.
-  </p>
-
-  <div>
-    <a href="{MEGA_MART_SORT_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #10b981, #059669); color: #ffffff; padding: 14px 32px; font-size: 16px; font-weight: 900; text-decoration: none; border-radius: 40px; display: inline-block; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5); border: 2px solid #ffffff;">
-      🛒 DOWNLOAD MEGA MART SORT APK
-    </a>
   </div>
 
 </div>
