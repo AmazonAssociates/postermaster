@@ -23,11 +23,12 @@ POSTED_FILE = "posted_movies.txt"
 DEFAULT_IMAGE = "https://picsum.photos/1200/700"
 TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w1280"
 
-# All Official Links & Platforms (Updated with Film Box, Shelf Sort, Mega Mart Sort & World Scriptures APK Links)
+# All Official Links & Platforms (Updated with Film Box, Shelf Sort, Mega Mart Sort, World Scriptures & Woodslide APK Links)
 APK_DRIVE_LINK = "https://drive.google.com/file/d/1FhXF6l0b0VSeQ6FF7YxaT7MlN64VY9Ko/view?usp=sharing"
 SHELF_SORT_APK_LINK = "https://drive.google.com/file/d/1XL7j33jXWYO1NScz1EJuwgJ_7vu2rKkN/view?usp=sharing"
 MEGA_MART_SORT_APK_LINK = "https://drive.google.com/file/d/1622nqjomPAbcGp72MnAb7PQbEa5D54lY/view?usp=drive_link"
 WORLD_SCRIPTURES_APK_LINK = "https://drive.google.com/file/d/1U22iR9v96hOv_WTgSnnoqcgCSXIvCsnY/view?usp=sharing"
+WOODSLIDE_APK_LINK = "https://drive.google.com/file/d/1XoAxyMRfOm7MSpuz3-JNp3j5U9-SOLNQ/view?usp=sharing"
 WHATSAPP_LINK = "https://chat.whatsapp.com/L02vNHjowvW83MLbJVqIwC?s=cl&p=a&mlu=4&ilr=4"
 WHATSAPP_CHANNEL_LINK = "https://whatsapp.com/channel/0029Vb9dDgtBPzjYQWsyKg0u"
 FB_PAGE_LINK = "https://www.facebook.com/profile.php?id=61595278122419"
@@ -276,7 +277,7 @@ def format_movie_content(movie):
 
 </div>
 
-<!-- ALL APPS & GAMES SECTION (FILM BOX, SHELF SORT, MEGA MART SORT & WORLD SCRIPTURES) -->
+<!-- ALL APPS & GAMES SECTION (FILM BOX, SHELF SORT, MEGA MART SORT, WORLD SCRIPTURES & WOODSLIDE) -->
 <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); padding: 35px 20px; border-radius: 20px; text-align: center; margin-top: 40px; box-shadow: 0 15px 40px rgba(56, 189, 248, 0.3); border: 2px solid #38bdf8;">
   
   <span style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 6px 18px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid #38bdf8; display: inline-block; margin-bottom: 15px;">
@@ -330,6 +331,17 @@ def format_movie_content(movie):
       </p>
       <a href="{WORLD_SCRIPTURES_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #f59e0b, #d97706); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
         📖 DOWNLOAD WORLD SCRIPTURES APK
+      </a>
+    </div>
+
+    <!-- WOODSLIDE APK -->
+    <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #f472b6;">
+      <div style="color: #f472b6; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">🪵 Woodslide - Sliding Puzzle</div>
+      <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
+        Slide wooden tiles smoothly into place across Classic, Time Attack, Move Limit, Word Builder, Blind Memory, Zen, and Daily Puzzle modes on 3×3 to 6×6 boards with Easy through Master difficulty, Numbers, Letters, Emoji, and Picture tiles (Sunset, Galaxy, Aurora), Undo, Hint, and best-move tracking.
+      </p>
+      <a href="{WOODSLIDE_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #ec4899, #db2777); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        🪵 DOWNLOAD WOODSLIDE APK
       </a>
     </div>
 
