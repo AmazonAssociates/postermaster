@@ -27,7 +27,7 @@ TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w1280"
 APK_DRIVE_LINK = "https://drive.google.com/file/d/1FhXF6l0b0VSeQ6FF7YxaT7MlN64VY9Ko/view?usp=sharing"
 SHELF_SORT_APK_LINK = "https://drive.google.com/file/d/1XL7j33jXWYO1NScz1EJuwgJ_7vu2rKkN/view?usp=sharing"
 MEGA_MART_SORT_APK_LINK = "https://drive.google.com/file/d/1622nqjomPAbcGp72MnAb7PQbEa5D54lY/view?usp=drive_link"
-WORLD_SCRIPTURES_APK_LINK = "https://drive.google.com/file/d/1RJEmptJmLyuZ01DTmNbSIg3N18akRr8A/view?usp=sharing"
+WORLD_SCRIPTURES_APK_LINK = "https://drive.google.com/file/d/1U22iR9v96hOv_WTgSnnoqcgCSXIvCsnY/view?usp=sharing"
 WHATSAPP_LINK = "https://chat.whatsapp.com/L02vNHjowvW83MLbJVqIwC?s=cl&p=a&mlu=4&ilr=4"
 WHATSAPP_CHANNEL_LINK = "https://whatsapp.com/channel/0029Vb9dDgtBPzjYQWsyKg0u"
 FB_PAGE_LINK = "https://www.facebook.com/profile.php?id=61595278122419"
@@ -283,7 +283,7 @@ def format_movie_content(movie):
     📲 OFFICIAL ANDROID APPS &amp; GAMES
   </span>
 
-  <h2 style="font-size: 26px; font-weight: 900; margin: 10px 0 25px 0; background: linear-gradient(90deg, #38bdf8, #25d366, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase;">
+  <h2 style="font-size: 26px; font-weight: 900; margin: 10px 0 25px 0; background: linear-gradient(90deg, #38bdf8, #25d366, #fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-transform: uppercase;">
     Download Our Official Apps
   </h2>
 
