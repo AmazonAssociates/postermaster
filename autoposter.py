@@ -23,12 +23,12 @@ POSTED_FILE = "posted_movies.txt"
 DEFAULT_IMAGE = "https://picsum.photos/1200/700"
 TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w1280"
 
-# All Official Links & Platforms (Updated with Film Box, Shelf Sort, Mega Mart Sort, World Scriptures & Woodslide APK Links)
-APK_DRIVE_LINK = "https://drive.google.com/file/d/1FhXF6l0b0VSeQ6FF7YxaT7MlN64VY9Ko/view?usp=sharing"
-SHELF_SORT_APK_LINK = "https://drive.google.com/file/d/1XL7j33jXWYO1NScz1EJuwgJ_7vu2rKkN/view?usp=sharing"
-MEGA_MART_SORT_APK_LINK = "https://drive.google.com/file/d/1622nqjomPAbcGp72MnAb7PQbEa5D54lY/view?usp=drive_link"
-WORLD_SCRIPTURES_APK_LINK = "https://drive.google.com/file/d/1U22iR9v96hOv_WTgSnnoqcgCSXIvCsnY/view?usp=sharing"
-WOODSLIDE_APK_LINK = "https://drive.google.com/file/d/1XoAxyMRfOm7MSpuz3-JNp3j5U9-SOLNQ/view?usp=sharing"
+# Official App Links & Platforms
+FILM_BOX_LINK = "https://drive.google.com/file/d/1eNO6ClWqPI0ePXBOdURvJ8j4WHaPb9TN/view?usp=sharing"
+SHELF_SORT_LINK = "https://drive.google.com/file/d/1nM02IkAQLLxzpiWlxg-qqOFhQrFsbIrq/view?usp=sharing"
+MEGA_MART_SORT_LINK = "https://drive.google.com/file/d/1kGV2DVJi9TqSXQ6TaficLgYUXZGTUh1i/view?usp=drive_link"
+WORLD_SCRIPTURES_LINK = "https://drive.google.com/file/d/1inBpnvbO881w94TNaZvKNwCCuVQseMu_/view?usp=drive_link"
+WOODSLIDE_LINK = "https://drive.google.com/file/d/1hAD42WUxKGa-JFKp7xVw95GiL3m5oNDw/view?usp=sharing"
 WHATSAPP_LINK = "https://chat.whatsapp.com/L02vNHjowvW83MLbJVqIwC?s=cl&p=a&mlu=4&ilr=4"
 WHATSAPP_CHANNEL_LINK = "https://whatsapp.com/channel/0029Vb9dDgtBPzjYQWsyKg0u"
 FB_PAGE_LINK = "https://www.facebook.com/profile.php?id=61595278122419"
@@ -73,7 +73,7 @@ def make_tmdb_request(endpoint, params=None):
     """Helper that rotates through all TMDB API keys if rate limits or errors occur."""
     if params is None:
         params = {}
-        
+
     for key in TMDB_KEYS:
         params["api_key"] = key
         url = f"https://api.themoviedb.org/3/{endpoint}"
@@ -82,7 +82,7 @@ def make_tmdb_request(endpoint, params=None):
             if response.status_code == 200:
                 return response.json()
             elif response.status_code == 429:
-                print(f"⚠️ TMDB Key rate limited. Rotating key...")
+                print("⚠️ TMDB Key rate limited. Rotating key...")
                 continue
         except Exception as e:
             print(f"TMDB Request Error with key: {e}")
@@ -100,7 +100,7 @@ def fetch_movies():
     for page in range(1, 4):
         print(f"Fetching trending movies from TMDB (Page {page})...")
         data = make_tmdb_request("trending/movie/day", {"page": page})
-        
+
         results = data.get("results", [])
         for item in results:
             movie_id = item.get("id")
@@ -122,7 +122,7 @@ def fetch_movies():
             budget = details.get("budget", 0)
             revenue = details.get("revenue", 0)
             status = details.get("status", "Released")
-            
+
             genres_list = details.get("genres", [])
             genres_str = ", ".join([g.get("name", "") for g in genres_list]) if genres_list else "Cinematic, Drama, Action"
 
@@ -218,23 +218,23 @@ def format_movie_content(movie):
 <!-- STREAMING PLAYER WITH VIDLINK HD & 10-MINUTE TIMER -->
 <h2 style="color:#f472b6; border-bottom:2px solid rgba(244,114,182,0.3); padding-bottom:8px; margin-top:35px; text-transform:uppercase; font-size:20px;">🍿 Watch / Stream Online in HD</h2>
 <div id="filmbox-player-container" style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; margin-bottom: 35px; box-shadow:0 12px 35px rgba(0,0,0,0.9); border-radius:14px; overflow:hidden; border: 2px solid rgba(244,114,182,0.4);">
-  
+
   <iframe id="filmbox-video-frame" src="{stream_url}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen="true"></iframe>
-  
+
   <!-- PAYWALL OVERLAY MODAL (Initially Hidden) -->
   <div id="filmbox-paywall-modal" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(2, 6, 23, 0.95); z-index:9999; padding:20px; box-sizing:border-box; overflow-y:auto; text-align:center;">
     <div style="max-width:600px; margin:20px auto; background:linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); border:2px solid #38bdf8; border-radius:20px; padding:25px; box-shadow:0 15px 40px rgba(56,189,248,0.4);">
-      
+
       <span style="background:rgba(56,189,248,0.2); color:#38bdf8; padding:5px 15px; border-radius:20px; font-size:11px; font-weight:800; text-transform:uppercase; border:1px solid #38bdf8;">
         ⏳ Free 10-Minute Trial Ended
       </span>
-      
+
       <h2 style="color:#ffffff; font-size:24px; margin:15px 0 10px 0; text-transform:uppercase;">Unlock Unlimited HD Streaming</h2>
       <p style="color:#94a3b8; font-size:13.5px; margin-bottom:20px;">Your free viewing window has expired. Choose a VIP Pass below to continue watching instantly!</p>
-      
+
       <!-- VIP PASSES OPTIONS GRID -->
       <div style="display:flex; flex-direction:column; gap:10px; max-height:300px; overflow-y:auto; padding-right:5px;">
-        
+
         <a href="https://www.paypal.com/ncp/payment/GGNT396SFSNCC" target="_blank" style="display:flex; justify-content:space-between; align-items:center; background:rgba(15,23,42,0.9); border:1px solid #a855f7; padding:12px 18px; border-radius:12px; text-decoration:none;">
           <span style="color:#e879f9; font-weight:800; font-size:14px;">✨ Trial VIP Pass</span>
           <span style="background:#a855f7; color:#fff; padding:6px 14px; border-radius:20px; font-weight:900; font-size:13px;">$0.10 USD</span>
@@ -277,71 +277,71 @@ def format_movie_content(movie):
 
 </div>
 
-<!-- ALL APPS & GAMES SECTION (FILM BOX, SHELF SORT, MEGA MART SORT, WORLD SCRIPTURES & WOODSLIDE) -->
+<!-- OFFICIAL APPS & GAMES SECTION (FILM BOX, SHELF SORT, MEGA MART SORT, WORLD SCRIPTURES & WOODSLIDE) -->
 <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); padding: 35px 20px; border-radius: 20px; text-align: center; margin-top: 40px; box-shadow: 0 15px 40px rgba(56, 189, 248, 0.3); border: 2px solid #38bdf8;">
-  
+
   <span style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 6px 18px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid #38bdf8; display: inline-block; margin-bottom: 15px;">
     📲 OFFICIAL ANDROID APPS &amp; GAMES
   </span>
 
   <h2 style="font-size: 26px; font-weight: 900; margin: 10px 0 25px 0; background: linear-gradient(90deg, #38bdf8, #25d366, #fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-transform: uppercase;">
-    Download Our Official Apps
+    Install Our Official Apps
   </h2>
 
   <div style="display: flex; flex-direction: column; gap: 18px; text-align: left; max-width: 720px; margin: 0 auto;">
 
-    <!-- FILM BOX APK -->
+    <!-- FILM BOX -->
     <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #38bdf8;">
-      <div style="color: #38bdf8; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">🎬 FILM BOX App</div>
+      <div style="color: #38bdf8; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">🎬 Film Box</div>
       <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
         Stream thousands of blockbusters in crisp HD quality, connect with fellow movie fans, and get instant release notifications!
       </p>
-      <a href="{APK_DRIVE_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #25d366, #128c7e); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
-        🚀 INSTALL FILM BOX APK
+      <a href="{FILM_BOX_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #25d366, #128c7e); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        🚀 INSTALL FILM BOX
       </a>
     </div>
 
-    <!-- SHELF SORT APK -->
+    <!-- SHELF SORT -->
     <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #a855f7;">
       <div style="color: #e879f9; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">🎮 Shelf Sort - Strategy &amp; Puzzle</div>
       <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
         Challenge your tactical sorting skills in Shelf Sort, an addictive puzzle game featuring multiple difficulty modes, strategic shelf organization, and immersive brain-teasing fun!
       </p>
-      <a href="{SHELF_SORT_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #a855f7, #7e22ce); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
-        🎮 DOWNLOAD SHELF SORT APK
+      <a href="{SHELF_SORT_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #a855f7, #7e22ce); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        🎮 INSTALL SHELF SORT
       </a>
     </div>
 
-    <!-- MEGA MART SORT APK -->
+    <!-- MEGA MART SORT -->
     <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #10b981;">
       <div style="color: #34d399; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">🛒 Mega Mart Sort - Supermarket Puzzle</div>
       <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
         Master fast-paced retail organization in Mega Mart Sort! Match, stack, and clear vibrant supermarket aisles across escalating levels designed to sharpen your focus and strategy.
       </p>
-      <a href="{MEGA_MART_SORT_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #10b981, #059669); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
-        🛒 DOWNLOAD MEGA MART SORT APK
+      <a href="{MEGA_MART_SORT_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #10b981, #059669); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        🛒 INSTALL MEGA MART SORT
       </a>
     </div>
 
-    <!-- WORLD SCRIPTURES APK -->
+    <!-- WORLD SCRIPTURES -->
     <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #fbbf24;">
       <div style="color: #fbbf24; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">📖 World Scriptures - Multifaith Library</div>
       <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
         World Scriptures brings sacred texts from world religions—including Christianity, Judaism, Islam, and more—into one clean digital library for reading, listening, and study. Explore the Holy Bible (Old and New Testaments across Modern English, King James Version, and Bible in Basic English), the Holy Quran (English Pickthall translation and Arabic Uthmani text), and multilingual editions like Portuguese (Bíblia Almeida) and French (Bible de l'Épée). Includes audio narration, illustrated story cards, instant verse search, light/dark modes, and Download All for offline access.
       </p>
-      <a href="{WORLD_SCRIPTURES_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #f59e0b, #d97706); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
-        📖 DOWNLOAD WORLD SCRIPTURES APK
+      <a href="{WORLD_SCRIPTURES_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #f59e0b, #d97706); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        📖 INSTALL WORLD SCRIPTURES
       </a>
     </div>
 
-    <!-- WOODSLIDE APK -->
+    <!-- WOODSLIDE -->
     <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #f472b6;">
       <div style="color: #f472b6; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">🪵 Woodslide - Sliding Puzzle</div>
       <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
         Slide wooden tiles smoothly into place across Classic, Time Attack, Move Limit, Word Builder, Blind Memory, Zen, and Daily Puzzle modes on 3×3 to 6×6 boards with Easy through Master difficulty, Numbers, Letters, Emoji, and Picture tiles (Sunset, Galaxy, Aurora), Undo, Hint, and best-move tracking.
       </p>
-      <a href="{WOODSLIDE_APK_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #ec4899, #db2777); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
-        🪵 DOWNLOAD WOODSLIDE APK
+      <a href="{WOODSLIDE_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #ec4899, #db2777); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        🪵 INSTALL WOODSLIDE
       </a>
     </div>
 
@@ -351,7 +351,7 @@ def format_movie_content(movie):
 
 <!-- BLOGGER, SOCIAL COMMUNITY & PAYPAL LINKS HUB -->
 <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); padding: 28px 20px; border-radius: 20px; text-align: center; margin-top: 30px; box-shadow: 0 15px 40px rgba(56, 189, 248, 0.25); border: 2px solid rgba(56, 189, 248, 0.5);">
-  
+
   <h3 style="font-size: 20px; font-weight: 900; margin: 0 0 15px 0; color: #ffffff; text-transform: uppercase; letter-spacing: 0.8px;">
     🌐 Official Links &amp; Community Hub
   </h3>
@@ -375,7 +375,7 @@ def format_movie_content(movie):
   document.addEventListener("DOMContentLoaded", function() {{
     const TRIAL_DURATION = 600000;
     const storageKey = "filmbox_trial_start_{movie_id}";
-    
+
     let startTime = localStorage.getItem(storageKey);
     if (!startTime) {{
       startTime = Date.now();
