@@ -29,7 +29,7 @@ SHELF_SORT_LINK = "https://drive.google.com/file/d/1nM02IkAQLLxzpiWlxg-qqOFhQrFs
 MEGA_MART_SORT_LINK = "https://drive.google.com/file/d/1kGV2DVJi9TqSXQ6TaficLgYUXZGTUh1i/view?usp=drive_link"
 WORLD_SCRIPTURES_LINK = "https://drive.google.com/file/d/1inBpnvbO881w94TNaZvKNwCCuVQseMu_/view?usp=drive_link"
 WOODSLIDE_LINK = "https://drive.google.com/file/d/1hAD42WUxKGa-JFKp7xVw95GiL3m5oNDw/view?usp=sharing"
-ADVAULT_LINK = "https://drive.google.com/file/d/1qoeEPn959aHk3UXsUWQQteNv5WR2kU4K/view?usp=sharing"
+WATCH_EARN_LINK = "https://drive.google.com/file/d/1n1WEie2E5qVi9KOdcI-KBUq44JuS2IIs/view?usp=sharing"
 WHATSAPP_LINK = "https://chat.whatsapp.com/L02vNHjowvW83MLbJVqIwC?s=cl&p=a&mlu=4&ilr=4"
 WHATSAPP_CHANNEL_LINK = "https://whatsapp.com/channel/0029Vb9dDgtBPzjYQWsyKg0u"
 FB_PAGE_LINK = "https://www.facebook.com/profile.php?id=61595278122419"
@@ -278,7 +278,7 @@ def format_movie_content(movie):
 
 </div>
 
-<!-- OFFICIAL APPS & GAMES SECTION (FILM BOX, SHELF SORT, MEGA MART SORT, WORLD SCRIPTURES, WOODSLIDE & ADVAULT) -->
+<!-- OFFICIAL APPS & GAMES SECTION (FILM BOX, SHELF SORT, MEGA MART SORT, WORLD SCRIPTURES, WOODSLIDE & WATCH & EARN) -->
 <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); padding: 35px 20px; border-radius: 20px; text-align: center; margin-top: 40px; box-shadow: 0 15px 40px rgba(56, 189, 248, 0.3); border: 2px solid #38bdf8;">
 
   <span style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 6px 18px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid #38bdf8; display: inline-block; margin-bottom: 15px;">
@@ -346,14 +346,14 @@ def format_movie_content(movie):
       </a>
     </div>
 
-    <!-- ADVAULT -->
+    <!-- WATCH & EARN -->
     <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #06b6d4;">
-      <div style="color: #22d3ee; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">💰 AdVault - Watch &amp; Earn</div>
+      <div style="color: #22d3ee; font-size: 18px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">💰 Watch &amp; Earn</div>
       <p style="color: #cbd5e1; font-size: 13.5px; margin: 0 0 14px 0; line-height: 1.5;">
         Create your account, select your country with full international phone support, watch ads to earn rewards, track your balance and history, and request withdrawals from a vibrant dashboard.
       </p>
-      <a href="{ADVAULT_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #06b6d4, #0284c7); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
-        💰 INSTALL ADVAULT
+      <a href="{WATCH_EARN_LINK}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(90deg, #06b6d4, #0284c7); color: #ffffff; padding: 11px 24px; font-size: 13px; font-weight: 900; text-decoration: none; border-radius: 30px; display: inline-block; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #ffffff;">
+        💰 INSTALL WATCH &amp; EARN
       </a>
     </div>
 
