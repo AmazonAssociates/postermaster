@@ -95,60 +95,79 @@ def fetch_movie_details(movie_id):
     return make_tmdb_request(f"movie/{movie_id}")
 
 
-def fetch_movies():
+def fetch_movies(target_count=150):
     movies = []
-    # Fetch multiple pages (1 to 3) using key rotation
-    for page in range(1, 4):
-        print(f"Fetching trending movies from TMDB (Page {page})...")
-        data = make_tmdb_request("trending/movie/day", {"page": page})
+    # Rotate across multiple TMDB endpoints and pages so we find at least 150 unposted movies
+    endpoints = [
+        ("trending/movie/day", {}),
+        ("movie/popular", {}),
+        ("movie/top_rated", {}),
+        ("discover/movie", {"sort_by": "popularity.desc"})
+    ]
 
-        results = data.get("results", [])
-        for item in results:
-            movie_id = item.get("id")
-            if not movie_id:
-                continue
+    for endpoint, base_params in endpoints:
+        for page in range(1, 10):
+            if len(movies) >= target_count + 30:  # Buffer for skipped duplicates
+                return movies
 
-            if any(m["id"] == movie_id for m in movies):
-                continue
+            print(f"Fetching movies from TMDB ({endpoint} - Page {page})...")
+            params = dict(base_params)
+            params["page"] = page
+            data = make_tmdb_request(endpoint, params)
 
-            details = fetch_movie_details(movie_id)
+            results = data.get("results", [])
+            if not results:
+                break
 
-            title = item.get("title") or item.get("original_title", "Unknown Title")
-            overview = item.get("overview") or details.get("overview") or "No overview available for this cinematic release."
-            release_date = item.get("release_date") or details.get("release_date") or "Coming Soon"
-            vote_average = item.get("vote_average", 0)
-            vote_count = details.get("vote_count", item.get("vote_count", 0))
-            tagline = details.get("tagline", "")
-            runtime = details.get("runtime", 0)
-            budget = details.get("budget", 0)
-            revenue = details.get("revenue", 0)
-            status = details.get("status", "Released")
+            for item in results:
+                movie_id = item.get("id")
+                if not movie_id:
+                    continue
 
-            genres_list = details.get("genres", [])
-            genres_str = ", ".join([g.get("name", "") for g in genres_list]) if genres_list else "Cinematic, Drama, Action"
+                if already_posted(movie_id) or any(m["id"] == movie_id for m in movies):
+                    continue
 
-            production_companies = details.get("production_companies", [])
-            companies_str = ", ".join([c.get("name", "") for c in production_companies[:3]]) if production_companies else "Independent Studios"
+                details = fetch_movie_details(movie_id)
 
-            poster_path = item.get("poster_path") or details.get("poster_path")
-            image_url = f"{TMDB_IMAGE_BASE}{poster_path}" if poster_path else DEFAULT_IMAGE
+                title = item.get("title") or item.get("original_title", "Unknown Title")
+                overview = item.get("overview") or details.get("overview") or "No overview available for this cinematic release."
+                release_date = item.get("release_date") or details.get("release_date") or "Coming Soon"
+                vote_average = item.get("vote_average", 0)
+                vote_count = details.get("vote_count", item.get("vote_count", 0))
+                tagline = details.get("tagline", "")
+                runtime = details.get("runtime", 0)
+                budget = details.get("budget", 0)
+                revenue = details.get("revenue", 0)
+                status = details.get("status", "Released")
 
-            movies.append({
-                "id": movie_id,
-                "title": title,
-                "overview": overview,
-                "release_date": release_date,
-                "vote_average": vote_average,
-                "vote_count": vote_count,
-                "tagline": tagline,
-                "runtime": runtime,
-                "budget": budget,
-                "revenue": revenue,
-                "status": status,
-                "genres": genres_str,
-                "companies": companies_str,
-                "image_url": image_url
-            })
+                genres_list = details.get("genres", [])
+                genres_str = ", ".join([g.get("name", "") for g in genres_list]) if genres_list else "Cinematic, Drama, Action"
+
+                production_companies = details.get("production_companies", [])
+                companies_str = ", ".join([c.get("name", "") for c in production_companies[:3]]) if production_companies else "Independent Studios"
+
+                poster_path = item.get("poster_path") or details.get("poster_path")
+                image_url = f"{TMDB_IMAGE_BASE}{poster_path}" if poster_path else DEFAULT_IMAGE
+
+                movies.append({
+                    "id": movie_id,
+                    "title": title,
+                    "overview": overview,
+                    "release_date": release_date,
+                    "vote_average": vote_average,
+                    "vote_count": vote_count,
+                    "tagline": tagline,
+                    "runtime": runtime,
+                    "budget": budget,
+                    "revenue": revenue,
+                    "status": status,
+                    "genres": genres_str,
+                    "companies": companies_str,
+                    "image_url": image_url
+                })
+
+                if len(movies) >= target_count + 30:
+                    return movies
 
     return movies
 
@@ -416,7 +435,7 @@ def post_to_blogger(movie, token):
 
     if already_posted(movie_id):
         print(f"Duplicate skipped: {movie['title']}")
-        return False
+        return "SKIPPED"
 
     url = f"https://www.googleapis.com/blogger/v3/blogs/{BLOG_ID}/posts/"
     headers = {"Authorization": f"Bearer {token}"}
@@ -429,37 +448,43 @@ def post_to_blogger(movie, token):
     response = requests.post(url, headers=headers, json=body)
 
     if response.status_code == 429:
-        print("Rate limited. Waiting...")
-        time.sleep(5)
+        print("Rate limited (429). Waiting 15 seconds...")
+        time.sleep(15)
         return post_to_blogger(movie, token)
+
+    if response.status_code == 403 and "Limit" in response.text:
+        print("🛑 Blogger daily publishing quota reached for today.")
+        return "QUOTA_EXCEEDED"
 
     if response.ok:
         mark_posted(movie_id)
         print(f"✅ Posted Movie: {movie['title']}")
-        return True
+        return "SUCCESS"
     else:
         print(f"❌ Failed to post {movie['title']}: {response.text}")
-        return False
+        return "ERROR"
 
 
 def main():
+    target_posts = 150
     token = get_access_token()
-    movies = fetch_movies()
+    movies = fetch_movies(target_count=target_posts)
 
-    print(f"Found {len(movies)} total movies from TMDB.")
+    print(f"Found {len(movies)} unposted movies from TMDB.")
 
     posted_count = 0
-    target_posts = 10
 
     for movie in movies:
         if posted_count >= target_posts:
             break
 
         try:
-            success = post_to_blogger(movie, token)
-            if success:
+            status = post_to_blogger(movie, token)
+            if status == "SUCCESS":
                 posted_count += 1
-            time.sleep(2)
+                time.sleep(3)
+            elif status == "QUOTA_EXCEEDED":
+                break
         except Exception as e:
             print(f"Posting Error: {e}")
 
