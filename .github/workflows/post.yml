@@ -34,6 +34,264 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python autoposter.py
 
+      - name: Create science_autoposter.py if missing
+        run: |
+          cat << 'EOF' > science_autoposter.py
+import os
+import time
+import requests
+
+CLIENT_ID = os.getenv("BLOGGER_CLIENT_ID")
+CLIENT_SECRET = os.getenv("BLOGGER_CLIENT_SECRET")
+REFRESH_TOKEN = os.getenv("BLOGGER_REFRESH_TOKEN")
+BLOG_ID = os.getenv("SCIENCE_BLOG_ID", "7458950930937100232")
+NASA_API_KEY = os.getenv("NASA_API_KEY", "DEMO_KEY")
+
+POSTS_PER_RUN = 50
+POSTED_FILE = "posted_nasa.txt"
+DEFAULT_IMAGE = "https://images-assets.nasa.gov/image/PIA12348/PIA12348~medium.jpg"
+
+SPACE_TOPICS = [
+    "James Webb Space Telescope",
+    "Hubble Deep Field",
+    "Mars Perseverance Rover",
+    "Black Hole",
+    "Supernova Remnant",
+    "Saturn Rings",
+    "Artemis Moon Mission",
+    "International Space Station",
+    "Solar Flare",
+    "Exoplanet",
+    "Nebula",
+    "Jupiter Juno",
+    "Asteroid Belt",
+    "Cosmic Microwave Background",
+    "Galactic Core"
+]
+
+
+def get_access_token():
+    response = requests.post(
+        "https://oauth2.googleapis.com/token",
+        data={
+            "client_id": CLIENT_ID,
+            "client_secret": CLIENT_SECRET,
+            "refresh_token": REFRESH_TOKEN,
+            "grant_type": "refresh_token"
+        },
+        timeout=30
+    )
+    response.raise_for_status()
+    return response.json()["access_token"]
+
+
+def already_posted(item_id):
+    if not item_id or not os.path.exists(POSTED_FILE):
+        return False
+    with open(POSTED_FILE, "r", encoding="utf-8") as f:
+        return str(item_id) in [x.strip() for x in f.readlines()]
+
+
+def mark_posted(item_id):
+    if not item_id:
+        return
+    with open(POSTED_FILE, "a", encoding="utf-8") as f:
+        f.write(str(item_id) + "\n")
+
+
+def fetch_nasa_apod_items(count=25):
+    items = []
+    url = "https://api.nasa.gov/planetary/apod"
+    params = {"api_key": NASA_API_KEY, "count": count, "thumbs": "true"}
+    try:
+        print("Fetching NASA APOD entries...")
+        response = requests.get(url, params=params, timeout=30)
+        if response.status_code != 200:
+            print(f"NASA APOD status {response.status_code}: {response.text}")
+            return items
+        results = response.json()
+        if not isinstance(results, list):
+            results = [results]
+        for entry in results:
+            date_str = entry.get("date", "")
+            title = entry.get("title", "NASA Space Discovery")
+            item_id = f"apod-{date_str}" if date_str else f"apod-{title[:40]}"
+            if already_posted(item_id) or any(x["id"] == item_id for x in items):
+                continue
+            media_type = entry.get("media_type", "image")
+            hd_url = entry.get("hdurl") or entry.get("url") or ""
+            thumb_url = entry.get("thumbnail_url") or hd_url or DEFAULT_IMAGE
+            video_url = entry.get("url") if media_type == "video" else ""
+            image_url = thumb_url if media_type == "video" else (hd_url or DEFAULT_IMAGE)
+            explanation = entry.get("explanation") or "Detailed NASA astrophysics observation and deep-space imagery."
+            copyright_owner = entry.get("copyright", "NASA / Public Domain").strip()
+            items.append({
+                "id": item_id,
+                "nasa_id": f"APOD-{date_str}" if date_str else "NASA-APOD",
+                "title": title,
+                "overview": explanation,
+                "date_created": date_str or "2026",
+                "center": "NASA Goddard / APOD Archive",
+                "photographer": copyright_owner,
+                "media_type": media_type,
+                "category": "Astronomy & Astrophysics",
+                "keywords": "Astronomy, Space Exploration, Deep Space, NASA APOD",
+                "image_url": image_url,
+                "video_url": video_url,
+                "source_url": (
+                    f"https://apod.nasa.gov/apod/ap{date_str.replace('-', '')[2:]}.html"
+                    if len(date_str) == 10 else "https://apod.nasa.gov"
+                )
+            })
+    except Exception as e:
+        print(f"NASA APOD Request Error: {e}")
+    return items
+
+
+def fetch_nasa_science_items(target_count=50):
+    items = fetch_nasa_apod_items(count=20)
+    for topic in SPACE_TOPICS:
+        for page in range(1, 5):
+            if len(items) >= target_count + 25:
+                return items
+            print(f"Fetching NASA archive ({topic} - Page {page})...")
+            url = "https://images-api.nasa.gov/search"
+            params = {"q": topic, "media_type": "image", "page": page}
+            try:
+                response = requests.get(url, params=params, timeout=30)
+                if response.status_code != 200:
+                    continue
+                results = response.json().get("collection", {}).get("items", [])
+                if not results:
+                    break
+                for entry in results:
+                    data_list = entry.get("data", [])
+                    if not data_list:
+                        continue
+                    meta = data_list[0]
+                    nasa_id = meta.get("nasa_id")
+                    if not nasa_id:
+                        continue
+                    item_id = f"nasa-{nasa_id}"
+                    if already_posted(item_id) or any(x["id"] == item_id for x in items):
+                        continue
+                    title = meta.get("title") or f"{topic} Observation"
+                    description = (
+                        meta.get("description")
+                        or meta.get("description_508")
+                        or "Official NASA scientific mission imagery and research documentation."
+                    )
+                    if len(description.strip()) < 80:
+                        continue
+                    date_created = (meta.get("date_created") or "2026-01-01")[:10]
+                    center = meta.get("center") or "NASA Space Center"
+                    photographer = (
+                        meta.get("photographer")
+                        or meta.get("secondary_creator")
+                        or "NASA Science Mission Directorate"
+                    )
+                    keywords_list = meta.get("keywords", [])
+                    keywords_str = (
+                        ", ".join(keywords_list[:6])
+                        if keywords_list else f"{topic}, Space Science, NASA"
+                    )
+                    links = entry.get("links", [])
+                    image_url = DEFAULT_IMAGE
+                    for link in links:
+                        if link.get("href"):
+                            image_url = link["href"].replace(" ", "%20")
+                            break
+                    items.append({
+                        "id": item_id,
+                        "nasa_id": nasa_id,
+                        "title": title,
+                        "overview": description,
+                        "date_created": date_created,
+                        "center": center,
+                        "photographer": photographer,
+                        "media_type": "image",
+                        "category": topic,
+                        "keywords": keywords_str,
+                        "image_url": image_url,
+                        "video_url": "",
+                        "source_url": f"https://images.nasa.gov/details/{nasa_id}"
+                    })
+                    if len(items) >= target_count + 25:
+                        return items
+            except Exception as e:
+                print(f"NASA Library Request Error ({topic}, Page {page}): {e}")
+    return items
+
+
+def format_science_content(item):
+    video_html = ""
+    if item["video_url"]:
+        video_html = (
+            '<h2 style="color:#f472b6;border-bottom:2px solid rgba(244,114,182,0.3);padding-bottom:8px;margin-top:35px;text-transform:uppercase;font-size:20px;">NASA Mission Video</h2>'
+            f'<div style="position:relative;width:100%;height:0;padding-bottom:56.25%;margin-bottom:35px;border-radius:14px;overflow:hidden;">'
+            f'<iframe src="{item["video_url"]}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen="true"></iframe></div>'
+        )
+    return (
+        '<div style="font-family:Segoe UI,Tahoma,sans-serif;max-width:900px;margin:auto;line-height:1.8;color:#cbd5e1;background:radial-gradient(circle at top left,#1e1b4b 0%,#0f172a 50%,#020617 100%);padding:30px;border-radius:20px;border:2px solid rgba(56,189,248,0.4);">'
+        f'<h1 style="font-size:32px;text-align:center;color:#38bdf8;">{item["title"]}</h1>'
+        f'<img src="{item["image_url"]}" alt="{item["title"]}" style="max-width:100%;height:auto;border-radius:14px;margin:20px auto;display:block;" />'
+        f'<p><strong>Date:</strong> {item["date_created"]} | <strong>Center:</strong> {item["center"]} | <strong>Domain:</strong> {item["category"]} | <strong>NASA ID:</strong> {item["nasa_id"]}</p>'
+        f'<h2 style="color:#38bdf8;border-bottom:2px solid rgba(56,189,248,0.3);padding-bottom:8px;">Full Scientific Report &amp; Cosmic Details</h2>'
+        f'<p style="font-size:16px;color:#e2e8f0;">{item["overview"]}</p>'
+        f'{video_html}'
+        f'<p><strong>Credit:</strong> {item["photographer"]} | <strong>Keywords:</strong> {item["keywords"]}</p>'
+        f'<p><a href="{item["source_url"]}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">View Official NASA Archive</a></p></div>'
+    )
+
+
+def post_to_blogger(item, token):
+    if already_posted(item["id"]):
+        print(f"Duplicate skipped: {item['title']}")
+        return "SKIPPED"
+    url = f"https://www.googleapis.com/blogger/v3/blogs/{BLOG_ID}/posts/"
+    headers = {"Authorization": f"Bearer {token}"}
+    body = {
+        "title": f"{item['title']} | Science & Space ({item['date_created'][:4]})",
+        "content": format_science_content(item),
+        "labels": ["Science", "Space", "NASA", item["category"]]
+    }
+    response = requests.post(url, headers=headers, json=body, timeout=30)
+    if response.status_code == 429:
+        print("Rate limited (429). Waiting 15 seconds...")
+        time.sleep(15)
+        return post_to_blogger(item, token)
+    if response.status_code == 403 and "Limit" in response.text:
+        print("Blogger daily publishing quota reached for today.")
+        return "QUOTA_EXCEEDED"
+    if response.ok:
+        mark_posted(item["id"])
+        print(f"Posted: {item['title']}")
+        return "SUCCESS"
+    print(f"Failed {item['title']}: {response.text}")
+    return "ERROR"
+
+
+def main():
+    token = get_access_token()
+    items = fetch_nasa_science_items(target_count=POSTS_PER_RUN)
+    print(f"Found {len(items)} unposted Science & Space entries.")
+    posted_count = 0
+    for item in items:
+        if posted_count >= POSTS_PER_RUN:
+            break
+        status = post_to_blogger(item, token)
+        if status == "SUCCESS":
+            posted_count += 1
+            time.sleep(3)
+        elif status == "QUOTA_EXCEEDED":
+            break
+    print(f"Finished! Posted {posted_count} Science & Space articles.")
+
+
+if __name__ == "__main__":
+    main()
+EOF
+
       - name: Run Science & Space Autoposter
         env:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
