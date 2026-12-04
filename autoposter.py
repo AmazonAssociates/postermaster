@@ -1,4 +1,5 @@
 import os
+import re
 import time
 import requests
 
@@ -79,18 +80,38 @@ def get_access_token():
     return response.json()["access_token"]
 
 
-def already_posted(item_id, history_file):
-    if not item_id or not os.path.exists(history_file):
-        return False
+def normalize_title(title):
+    cleaned = re.sub(r"\s*\|\s*Science\s*&\s*Space.*$", "", str(title or ""), flags=re.IGNORECASE)
+    cleaned = re.sub(r"\(\d{4}\)", "", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip().lower()
+    return cleaned
+
+
+def load_posted_entries(history_file):
+    posted_ids = set()
+    posted_titles = set()
+    if not os.path.exists(history_file):
+        return posted_ids, posted_titles
     with open(history_file, "r", encoding="utf-8") as f:
-        return str(item_id) in [x.strip() for x in f.readlines()]
+        for line in f:
+            raw = line.strip()
+            if not raw:
+                continue
+            if raw.startswith("TITLE::"):
+                posted_titles.add(raw[7:].strip().lower())
+            else:
+                posted_ids.add(raw)
+    return posted_ids, posted_titles
 
 
-def mark_posted(item_id, history_file):
+def mark_posted(item_id, history_file, title=""):
     if not item_id:
         return
     with open(history_file, "a", encoding="utf-8") as f:
-        f.write(str(item_id) + "\n")
+        f.write(str(item_id).strip() + "\n")
+        norm = normalize_title(title)
+        if norm:
+            f.write(f"TITLE::{norm}\n")
 
 
 def publish_post(blog_id, token, title, content, labels=None):
@@ -100,22 +121,27 @@ def publish_post(blog_id, token, title, content, labels=None):
     if labels:
         body["labels"] = labels
 
-    response = requests.post(url, headers=headers, json=body, timeout=30)
+    for attempt in range(1, 4):
+        response = requests.post(url, headers=headers, json=body, timeout=30)
 
-    if response.status_code == 429:
-        print("Rate limited (429). Waiting 15 seconds...")
-        time.sleep(15)
-        return publish_post(blog_id, token, title, content, labels)
+        if response.ok:
+            return "SUCCESS"
 
-    if response.status_code == 403 and "Limit" in response.text:
-        print("Blogger daily publishing quota reached for today.")
-        return "QUOTA_EXCEEDED"
+        if response.status_code == 429:
+            wait_time = 20 * attempt
+            print(f"Rate limited (429) on '{title}'. Waiting {wait_time}s (attempt {attempt}/3)...")
+            time.sleep(wait_time)
+            continue
 
-    if response.ok:
-        return "SUCCESS"
+        if response.status_code == 403 and "Limit" in response.text:
+            print("Blogger daily publishing quota reached for today.")
+            return "QUOTA_EXCEEDED"
 
-    print(f"Failed to post '{title}': {response.text}")
-    return "ERROR"
+        print(f"Failed to post '{title}': {response.text}")
+        return "ERROR"
+
+    print(f"Skipping '{title}' after repeated 429 rate limits.")
+    return "RATE_LIMITED"
 
 
 # -------------------- MOVIE LOGIC --------------------
@@ -139,7 +165,8 @@ def make_tmdb_request(endpoint, params=None):
     return {}
 
 
-def fetch_movies(target_count=50):
+def fetch_movies(target_count=50, seen_ids=None):
+    seen_ids = seen_ids or set()
     movies = []
     endpoints = [
         ("trending/movie/day", {}),
@@ -161,7 +188,8 @@ def fetch_movies(target_count=50):
                 movie_id = item.get("id")
                 if not movie_id:
                     continue
-                if already_posted(movie_id, MOVIE_POSTED_FILE) or any(m["id"] == movie_id for m in movies):
+                str_id = str(movie_id)
+                if str_id in seen_ids or any(str(m["id"]) == str_id for m in movies):
                     continue
                 details = make_tmdb_request(f"movie/{movie_id}")
                 title = item.get("title") or item.get("original_title", "Unknown Title")
@@ -310,17 +338,21 @@ def format_movie_content(movie):
 
 
 def run_movies(token):
-    movies = fetch_movies(target_count=POSTS_PER_RUN)
+    seen_ids, _ = load_posted_entries(MOVIE_POSTED_FILE)
+    movies = fetch_movies(target_count=POSTS_PER_RUN, seen_ids=seen_ids)
     posted_count = 0
     for movie in movies:
         if posted_count >= POSTS_PER_RUN:
             break
-        if already_posted(movie["id"], MOVIE_POSTED_FILE):
+        str_id = str(movie["id"])
+        if str_id in seen_ids:
             continue
-        title = f"Watch {movie['title']} ({movie['release_date'][:4] if movie['release_date'] and len(movie['release_date']) >= 4 else '2026'}) Full Movie Online"
+        year = movie["release_date"][:4] if movie["release_date"] and len(movie["release_date"]) >= 4 else "2026"
+        title = f"Watch {movie['title']} ({year}) Full Movie Online"
         status = publish_post(MOVIE_BLOG_ID, token, title, format_movie_content(movie))
         if status == "SUCCESS":
-            mark_posted(movie["id"], MOVIE_POSTED_FILE)
+            mark_posted(str_id, MOVIE_POSTED_FILE)
+            seen_ids.add(str_id)
             posted_count += 1
             print(f"Posted Movie: {movie['title']}")
             time.sleep(3)
@@ -331,7 +363,9 @@ def run_movies(token):
 
 # -------------------- SCIENCE & SPACE LOGIC --------------------
 
-def fetch_nasa_apod_items(count=25):
+def fetch_nasa_apod_items(count=25, seen_ids=None, seen_titles=None):
+    seen_ids = seen_ids or set()
+    seen_titles = seen_titles or set()
     items = []
     url = "https://api.nasa.gov/planetary/apod"
     params = {"api_key": NASA_API_KEY, "count": count, "thumbs": "true"}
@@ -345,9 +379,13 @@ def fetch_nasa_apod_items(count=25):
         for entry in results:
             date_str = entry.get("date", "")
             title = entry.get("title", "NASA Space Discovery")
-            item_id = f"apod-{date_str}" if date_str else f"apod-{title[:40]}"
-            if already_posted(item_id, SCIENCE_POSTED_FILE) or any(x["id"] == item_id for x in items):
+            norm_title = normalize_title(title)
+            item_id = f"apod-{date_str}" if date_str else f"apod-{norm_title[:40]}"
+            if item_id in seen_ids or norm_title in seen_titles:
                 continue
+            if any(x["id"] == item_id or normalize_title(x["title"]) == norm_title for x in items):
+                continue
+
             media_type = entry.get("media_type", "image")
             hd_url = entry.get("hdurl") or entry.get("url") or ""
             thumb_url = entry.get("thumbnail_url") or hd_url or DEFAULT_NASA_IMAGE
@@ -377,11 +415,14 @@ def fetch_nasa_apod_items(count=25):
     return items
 
 
-def fetch_nasa_science_items(target_count=50):
-    items = fetch_nasa_apod_items(count=20)
+def fetch_nasa_science_items(target_count=50, seen_ids=None, seen_titles=None):
+    seen_ids = seen_ids or set()
+    seen_titles = seen_titles or set()
+    items = fetch_nasa_apod_items(count=20, seen_ids=seen_ids, seen_titles=seen_titles)
+
     for topic in SPACE_TOPICS:
-        for page in range(1, 5):
-            if len(items) >= target_count + 25:
+        for page in range(1, 6):
+            if len(items) >= target_count + 40:
                 return items
             url = "https://images-api.nasa.gov/search"
             params = {"q": topic, "media_type": "image", "page": page}
@@ -400,10 +441,15 @@ def fetch_nasa_science_items(target_count=50):
                     nasa_id = meta.get("nasa_id")
                     if not nasa_id:
                         continue
-                    item_id = f"nasa-{nasa_id}"
-                    if already_posted(item_id, SCIENCE_POSTED_FILE) or any(x["id"] == item_id for x in items):
-                        continue
                     title = meta.get("title") or f"{topic} Observation"
+                    norm_title = normalize_title(title)
+                    item_id = f"nasa-{nasa_id}"
+
+                    if item_id in seen_ids or norm_title in seen_titles:
+                        continue
+                    if any(x["id"] == item_id or normalize_title(x["title"]) == norm_title for x in items):
+                        continue
+
                     description = (
                         meta.get("description")
                         or meta.get("description_508")
@@ -411,6 +457,7 @@ def fetch_nasa_science_items(target_count=50):
                     )
                     if len(description.strip()) < 80:
                         continue
+
                     date_created = (meta.get("date_created") or "2026-01-01")[:10]
                     center = meta.get("center") or "NASA Space Center"
                     photographer = (
@@ -429,6 +476,7 @@ def fetch_nasa_science_items(target_count=50):
                         if link.get("href"):
                             image_url = link["href"].replace(" ", "%20")
                             break
+
                     items.append({
                         "id": item_id,
                         "nasa_id": nasa_id,
@@ -443,7 +491,7 @@ def fetch_nasa_science_items(target_count=50):
                         "video_url": "",
                         "source_url": f"https://images.nasa.gov/details/{nasa_id}"
                     })
-                    if len(items) >= target_count + 25:
+                    if len(items) >= target_count + 40:
                         return items
             except Exception as e:
                 print(f"NASA Library Request Error ({topic}, Page {page}): {e}")
@@ -472,13 +520,20 @@ def format_science_content(item):
 
 
 def run_science(token):
-    items = fetch_nasa_science_items(target_count=POSTS_PER_RUN)
+    seen_ids, seen_titles = load_posted_entries(SCIENCE_POSTED_FILE)
+    items = fetch_nasa_science_items(
+        target_count=POSTS_PER_RUN,
+        seen_ids=seen_ids,
+        seen_titles=seen_titles
+    )
     posted_count = 0
     for item in items:
         if posted_count >= POSTS_PER_RUN:
             break
-        if already_posted(item["id"], SCIENCE_POSTED_FILE):
+        norm_title = normalize_title(item["title"])
+        if item["id"] in seen_ids or norm_title in seen_titles:
             continue
+
         title = f"{item['title']} | Science & Space ({item['date_created'][:4]})"
         status = publish_post(
             SCIENCE_BLOG_ID,
@@ -488,13 +543,15 @@ def run_science(token):
             labels=["Science", "Space", "NASA", item["category"]]
         )
         if status == "SUCCESS":
-            mark_posted(item["id"], SCIENCE_POSTED_FILE)
+            mark_posted(item["id"], SCIENCE_POSTED_FILE, title=title)
+            seen_ids.add(item["id"])
+            seen_titles.add(norm_title)
             posted_count += 1
             print(f"Posted Science & Space: {item['title']}")
-            time.sleep(3)
+            time.sleep(5)
         elif status == "QUOTA_EXCEEDED":
             break
-    print(f"Finished Science & Space! Posted {posted_count} articles.")
+    print(f"Finished Science & Space! Posted {posted_count} unique articles.")
 
 
 def main():
