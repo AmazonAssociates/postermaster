@@ -2,8 +2,8 @@ name: Workflows
 
 on:
   schedule:
-    - cron: '0 6 * * *'
-    - cron: '0 18 * * *'
+    - cron: '0 6 * * *'     # Run 1: 06:00 UTC daily
+    - cron: '0 18 * * *'    # Run 2: 18:00 UTC daily
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,7 @@ jobs:
 
       - name: Run Movie Autoposter
         env:
+          POST_MODE: "movies"
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
@@ -36,12 +37,13 @@ jobs:
 
       - name: Run Science & Space Autoposter
         env:
+          POST_MODE: "science"
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
           SCIENCE_BLOG_ID: "7458950930937100232"
           NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
-        run: python science_autoposter.py
+        run: python autoposter.py
 
       - name: Commit posted history
         uses: stefanzweifel/git-auto-commit-action@v5
