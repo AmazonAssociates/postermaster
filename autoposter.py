@@ -32,6 +32,7 @@ TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w1280"
 DEFAULT_NASA_IMAGE = "https://images-assets.nasa.gov/image/PIA12348/PIA12348~medium.jpg"
 
 # Official App Links & Platforms (Movie Blog Only)
+FILM_BOX_TV_LINK = "https://drive.google.com/file/d/15YuI39ccXY4lznuBBGoi5NS_hPfBcvPQ/view?usp=sharing"
 FILM_BOX_LINK = "https://drive.google.com/file/d/1eNO6ClWqPI0ePXBOdURvJ8j4WHaPb9TN/view?usp=sharing"
 SHELF_SORT_LINK = "https://drive.google.com/file/d/1nM02IkAQLLxzpiWlxg-qqOFhQrFsbIrq/view?usp=sharing"
 MEGA_MART_SORT_LINK = "https://drive.google.com/file/d/1kGV2DVJi9TqSXQ6TaficLgYUXZGTUh1i/view?usp=drive_link"
@@ -293,6 +294,7 @@ def format_movie_content(movie):
 <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); padding: 35px 20px; border-radius: 20px; text-align: center; margin-top: 40px; border: 2px solid #38bdf8;">
   <h2 style="font-size: 26px; font-weight: 900; margin: 10px 0 25px 0; color: #38bdf8; text-transform: uppercase;">Install Our Official Apps</h2>
   <div style="display: flex; flex-direction: column; gap: 18px; text-align: left; max-width: 720px; margin: 0 auto;">
+    <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #38bdf8;"><div style="color: #38bdf8; font-size: 18px; font-weight: 900;">📺 Film Box TV</div><a href="{FILM_BOX_TV_LINK}" target="_blank" rel="noopener noreferrer" style="color: #38bdf8;">Install Film Box TV</a></div>
     <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #38bdf8;"><div style="color: #38bdf8; font-size: 18px; font-weight: 900;">🎬 Film Box</div><a href="{FILM_BOX_LINK}" target="_blank" rel="noopener noreferrer" style="color: #4ade80;">Install Film Box</a></div>
     <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #a855f7;"><div style="color: #e879f9; font-size: 18px; font-weight: 900;">🎮 Shelf Sort</div><a href="{SHELF_SORT_LINK}" target="_blank" rel="noopener noreferrer" style="color: #e879f9;">Install Shelf Sort</a></div>
     <div style="background: rgba(15, 23, 42, 0.85); padding: 20px; border-radius: 16px; border: 1px solid #10b981;"><div style="color: #34d399; font-size: 18px; font-weight: 900;">🛒 Mega Mart Sort</div><a href="{MEGA_MART_SORT_LINK}" target="_blank" rel="noopener noreferrer" style="color: #34d399;">Install Mega Mart Sort</a></div>
