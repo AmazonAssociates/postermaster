@@ -1748,3 +1748,103 @@ nasa-04pd2256
 TITLE::ksc-04pd-2256
 nasa-STS093-S-002
 TITLE::sts093-s-002
+nasa-KSC-08pd0995
+TITLE::ksc-08pd0995
+nasa-KSC-99pp0767
+TITLE::ksc-99pp0767
+nasa-KSC-2012-1370
+TITLE::ksc-2012-1370
+nasa-KSC-2012-1240
+TITLE::ksc-2012-1240
+nasa-KSC-2012-1518
+TITLE::ksc-2012-1518
+nasa-04pd2288
+TITLE::ksc-04pd-2288
+nasa-KSC-2012-2016
+TITLE::ksc-2012-2016
+nasa-KSC-08pd1352
+TITLE::ksc-08pd1352
+nasa-04pd2290
+TITLE::ksc-04pd-2290
+nasa-KSC-2011-7869
+TITLE::ksc-2011-7869
+nasa-GSFC_20171208_Archive_e002134
+TITLE::supernova remnant w49b
+nasa-GSFC_20171208_Archive_e001896
+TITLE::nasa's hubble sees a new supernova remnant light up
+nasa-PIA11435
+TITLE::vivid view of tycho supernova remnant
+nasa-PIA11748
+TITLE::supernova remnant in 3-d
+nasa-PIA06909
+TITLE::kepler supernova remnant: a view from hubble space telescope
+nasa-PIA22569
+TITLE::supernova remnant g54
+nasa-GSFC_20171208_Archive_e001552
+TITLE::nasa's fermi proves supernova remnants produce cosmic rays
+nasa-PIA06910
+TITLE::kepler supernova remnant: a view from spitzer space telescope
+nasa-PIA06907
+TITLE::three great eyes on kepler supernova remnant
+nasa-PIA22564
+TITLE::spitzer spies supernova remnant hbh 3
+nasa-ctb1cgpsvla
+TITLE::ctb 1 supernova remnant
+nasa-PIA06908
+TITLE::kepler supernova remnant: a view from chandra x-ray observatory
+nasa-PIA14884
+TITLE::ancient supernova revealed
+nasa-PIA17563
+TITLE::crab nebula, as seen by herschel and hubble
+nasa-PIA15480
+TITLE::echoes of a stellar ending
+nasa-PIA11213
+TITLE::supernova flashback
+nasa-PIA17842
+TITLE::the case of missing iron in cassiopeia a
+nasa-PIA03519
+TITLE::cassiopeia a: death becomes her
+nasa-PIA17839
+TITLE::adding a new color to palate of cassiopeia a images
+nasa-PIA13449
+TITLE::an explosion of infrared color
+nasa-PIA09604
+TITLE::a supernova shockwaves
+nasa-PIA16606
+TITLE::sizzling remains of a dead star
+nasa-PIA08516
+TITLE::dusty death of a massive star
+nasa-PIA03517
+TITLE::dead star rumbles
+nasa-PIA10926
+TITLE::hubble sees stars and a stripe in celestial fireworks
+nasa-PIA09071
+TITLE::stellar debris in the large magellanic cloud
+nasa-PIA12982
+TITLE::dusty dead star
+nasa-PIA17838
+TITLE::untangling the remains of cassiopeia a
+nasa-PIA17844
+TITLE::evolution of a supernova
+nasa-PIA17841
+TITLE::radioactive core of a dead star
+nasa-PIA03518
+TITLE::a year in the life of an infrared echo
+nasa-PIA13119
+TITLE::tycho supernova remnant
+nasa-GSFC_20171208_Archive_e002190
+TITLE::suzaku finds "fossil" fireballs from supernovae
+nasa-PIA22353
+TITLE::kepler beyond planets: finding exploding stars (type ia supernova from a white dwarf merger)
+nasa-PIA19335
+TITLE::tracing titanium escape
+nasa-GSFC_20171208_Archive_e000259
+TITLE::hubble views a spectacular supernova with interstellar material over 160,000 light-years away
+nasa-GSFC_20171208_Archive_e001986
+TITLE::new hubble observations of supernova 1987a trace shock wave
+nasa-GSFC_20171208_Archive_e002182
+TITLE::gev-gamma-ray emission regions
+nasa-PIA21474
+TITLE::crab nebula from five observatories
+nasa-GSFC_20171208_Archive_e001791
+TITLE::hubble solves mystery on source of supernova in nearby galaxy
